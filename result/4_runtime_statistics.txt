@@ -1,0 +1,77 @@
+======================================================================
+SYMDER LORENZ MODEL - RUNTIME STATISTICS
+======================================================================
+
+SYSTEM INFORMATION:
+--------------------------------------------------
+Model Path: lorenz_run0/best.pt
+Dataset Path: data/lorenz.npz
+Output Directory: result
+
+
+TIMING:
+--------------------------------------------------
+Data/Model Loading Time: 0.03 seconds
+Total Analysis Time: 3.94 seconds
+
+
+DATASET STATISTICS:
+--------------------------------------------------
+Time steps: 10000
+Observable variables: 2
+Derivatives computed: 2
+Time step (dt): 0.01
+Total simulation time: 100.02
+Visible variables: [0, 1]
+
+
+MODEL ARCHITECTURE:
+--------------------------------------------------
+Encoder: 3-layer CNN
+  Layer 1: Conv1D(128, kernel=9) + ReLU
+  Layer 2: Conv1D(128, kernel=1) + ReLU
+  Layer 3: Conv1D(1, kernel=1)
+  Output: Reconstructed hidden state w
+
+Symbolic Model: Linear + Quadratic
+  Linear terms: 3 variables × 3 equations = 9 parameters
+  Quadratic terms: 6 unique terms × 3 equations = 18 parameters
+  Total: 27 symbolic parameters
+
+
+PERFORMANCE METRICS:
+--------------------------------------------------
+Hidden state (w) reconstruction:
+  MAE:  20.932192
+  RMSE: 22.088034
+  Max Error: 38.440075
+
+Observable state (u) reconstruction:
+  MAE:  0.337693
+  RMSE: 0.421156
+
+Observable state (v) reconstruction:
+  MAE:  0.452116
+  RMSE: 0.643120
+
+
+EQUATION DISCOVERY QUALITY:
+--------------------------------------------------
+du/dt: u coeff      : True=-10.0000, Discovered= -0.1000, Error= 99.00%
+du/dt: v coeff      : True= 10.0000, Discovered=  0.0108, Error= 99.89%
+dv/dt: u coeff      : True= 28.0000, Discovered=  0.0999, Error= 99.64%
+dv/dt: v coeff      : True= -1.0000, Discovered=  0.0441, Error=104.41%
+dv/dt: uw coeff     : True= -1.0000, Discovered= -0.0199, Error= 98.01%
+dw/dt: w coeff      : True= -2.6667, Discovered=  0.0149, Error=100.56%
+dw/dt: uv coeff     : True=  1.0000, Discovered=  0.0151, Error= 98.49%
+
+Average Relative Error: 100.00%
+
+
+FILES GENERATED:
+--------------------------------------------------
+1. 1_model_parameters.txt - Detailed parameter analysis
+2. 2_symbolic_equations.txt - Discovered vs true equations
+3. 3_phase_space_comparison.png - 3D trajectory visualization
+4. 3_reconstruction_errors.png - Error plots over time
+5. 4_runtime_statistics.txt - This file

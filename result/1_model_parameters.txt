@@ -1,0 +1,113 @@
+======================================================================
+SYMDER LORENZ MODEL - TRAINED PARAMETERS
+======================================================================
+
+======================================================================
+1. ENCODER PARAMETERS (CNN for Hidden State Reconstruction)
+======================================================================
+
+
+CONV1_D:
+--------------------------------------------------
+  Weights shape: (9, 2, 128)
+  Weights stats: min=-0.5284, max=0.5361, mean=-0.0041
+  Bias shape: (128,)
+  Bias stats: min=-0.5426, max=0.1403, mean=-0.0820
+
+CONV1_D_1:
+--------------------------------------------------
+  Weights shape: (1, 128, 128)
+  Weights stats: min=-25.0450, max=3.0789, mean=-0.0372
+  Bias shape: (128,)
+  Bias stats: min=-0.5755, max=0.2591, mean=-0.0164
+
+CONV1_D_2:
+--------------------------------------------------
+  Weights shape: (1, 128, 1)
+  Weights stats: min=-2.2263, max=0.4819, mean=-0.0584
+  Bias shape: (1,)
+  Bias stats: min=-0.0141, max=-0.0141, mean=-0.0141
+
+Total Encoder Parameters: 19,073
+
+
+======================================================================
+2. SYMBOLIC MODEL PARAMETERS (Sparse Regression)
+======================================================================
+
+LINEAR TERMS (Library: [u, v, w]):
+--------------------------------------------------
+Weight matrix shape: (3, 3)
+Bias vector shape: (3,)
+
+Coefficient matrix W:
+     u          v          w
+du/dt   -0.099951   0.010812  -0.036442  (bias:   0.000000)
+dv/dt    0.099881   0.044050   0.000000  (bias:  -0.063239)
+dw/dt    0.000000  -0.119075   0.014887  (bias:   0.034179)
+
+
+QUADRATIC TERMS (Library: [u², uv, uw, v², vw, w²]):
+--------------------------------------------------
+Tensor shape: (3, 3, 3)
+
+
+du/dt:
+  (all coefficients below threshold)
+
+dv/dt:
+    0.008976 * u²
+   -0.019869 * u·w
+   -0.001489 * v²
+    0.006380 * v·w
+   -0.005785 * w²
+
+dw/dt:
+   -0.015169 * u²
+    0.015055 * u·v
+    0.020087 * u·w
+   -0.009188 * v·w
+   -0.010702 * w²
+
+
+======================================================================
+3. SPARSITY ANALYSIS
+======================================================================
+
+Linear terms:
+  Total parameters: 12
+  Non-zero (|x| > 0.001): 9
+  Sparsity: 25.0%
+
+Quadratic terms:
+  Total parameters: 27
+  Non-zero (|x| > 0.001): 10
+  Sparsity: 63.0%
+
+Overall Symbolic Model:
+  Total parameters: 39
+  Non-zero parameters: 19
+  Sparsity: 51.3%
+
+
+======================================================================
+4. FUNCTION LIBRARY USED
+======================================================================
+
+The symbolic model uses the following function library:
+
+Linear terms (3 terms):
+  1. u
+  2. v
+  3. w
+
+Quadratic terms (6 unique terms due to symmetry):
+  1. u²
+  2. u·v
+  3. u·w
+  4. v²
+  5. v·w
+  6. w²
+
+Total library size: 9 basis functions
+(Each of 3 equations has access to all 9 basis functions)

@@ -46,7 +46,10 @@ def get_model(num_visible, num_hidden, num_der, dt, scale, get_dzdt=False):
 
     # Define symbolic model
     n_dims = num_visible + num_hidden
-    scale_vec = jnp.concatenate((scale[:, 0], jnp.ones(num_hidden)))
+    # Estimate hidden variable scale from observable variables
+    # (average of u and v scales, not 1.0)
+    w_scale_estimate = jnp.mean(scale[:, 0])
+    scale_vec = jnp.concatenate((scale[:, 0], jnp.array([w_scale_estimate])))
 
     @partial(rescale_z, scale_vec=scale_vec)
     def sym_model(z, t):
